@@ -7,6 +7,11 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('.', import.meta.url)) } },
   test: {
     environment: 'jsdom',
-    include: ['hooks/**/*.test.ts', 'lib/**/*.test.ts', 'components/**/*.test.tsx'],
+    include: [
+      'hooks/**/*.test.ts',
+      'lib/**/*.test.ts',
+      'config/**/*.test.ts',
+      'components/**/*.test.tsx',
+    ],
   },
 });

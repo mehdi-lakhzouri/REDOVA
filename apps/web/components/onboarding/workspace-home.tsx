@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -13,8 +13,9 @@ import {
 } from '@/lib/onboarding/api';
 import { AccountSummary } from '@/app/(app)/dashboard/_components/account-summary';
 import { clearOnboardingProgress } from '@/lib/onboarding/progress';
+import { WorkspaceProvider } from '@/components/layout/workspace-context';
 
-export function WorkspaceHome() {
+export function WorkspaceHome({ children }: { children?: ReactNode }) {
   const router = useRouter();
   const { data: session } = useSession();
   const [organization, setOrganization] = useState<OrganizationSummary | null>(null);
@@ -62,6 +63,8 @@ export function WorkspaceHome() {
         Loading your workspace…
       </main>
     );
+  if (children)
+    return <WorkspaceProvider organization={organization}>{children}</WorkspaceProvider>;
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <p className="type-technical text-xs text-primary">REDOVA · workspace</p>

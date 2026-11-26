@@ -22,11 +22,11 @@ Captures de la version de production, avec données fictives et API simulées da
 7. Le logo peut venir d’un fichier PNG/JPG/WebP de 2 MiB maximum, ou d’une URL HTTPS. Le backend est l’autorité finale pour valider les pixels d’un fichier.
 8. L’étape équipe permet jusqu’à dix lignes par envoi, avec `VIEWER` par défaut. Un propriétaire peut inviter un administrateur ; un administrateur ne peut attribuer que les rôles inférieurs. L’interface ne propose jamais de transférer la propriété.
 9. Les emails incorrects, doublons dans la liste et auto-invitations sont refusés avant l’envoi. Les invitations sont soumises individuellement à Better Auth, sans `resend: true`. Les succès sont verrouillés et un nouvel essai ne renvoie que les lignes échouées. Après un succès partiel, le retour à l’étape précédente est désactivé pour conserver ce suivi ; « Skip for now » reste disponible.
-10. Après les envois ou le saut de l’étape facultative, l’organisation active est sélectionnée côté serveur, la progression locale est effacée et le dashboard existant affiche l’espace actif. Il propose des liens pour inviter ou créer un autre espace.
+10. Après les envois ou le saut de l’étape facultative, l’organisation active est sélectionnée côté serveur, la progression locale est effacée et le dashboard est ouvert. Sa présentation actuelle utilise la [sidebar REDOVA et un contenu central neutre](dashboard-sidebar.md). Les contrôles d’organisation existants sont conservés ; `/onboarding?organization=<id>` et `/onboarding?new=1` permettent de reprendre les parcours correspondants.
 
 La progression ne contient que l’ID d’organisation et l’étape, dans `sessionStorage`, par utilisateur. L’ID est revérifié dans les appartenances retournées par le serveur avant une reprise. Aucun mot de passe, fichier ou email invité n’est enregistré dans ce mécanisme. Après rechargement, un fichier non envoyé doit être sélectionné à nouveau. Les erreurs de lecture des organisations présentent « Retry » et ne sont jamais assimilées à une liste vide.
 
-`/onboarding?organization=<id>` ouvre les invitations d’un espace dont l’utilisateur est membre. `/onboarding?new=1` permet une création supplémentaire ; le lien du dashboard efface l’ancienne progression avant cette nouvelle intention. Si une organisation vient d’être créée dans ce parcours et que la page est rechargée, elle est reprise plutôt que recréée. La limite de création de trois organisations reste appliquée par Better Auth ; elle est aussi indiquée et anticipée dans l’interface.
+`/onboarding?organization=<id>` ouvre les invitations d’un espace dont l’utilisateur est membre. `/onboarding?new=1` permet une création supplémentaire lorsqu’aucune progression n’est à reprendre. Si une organisation vient d’être créée dans ce parcours et que la page est rechargée, elle est reprise plutôt que recréée. La limite de création de trois organisations reste appliquée par Better Auth ; elle est aussi indiquée et anticipée dans l’interface.
 
 ## Composants et frontières
 
@@ -40,7 +40,7 @@ La progression ne contient que l’ID d’organisation et l’étape, dans `sess
 | `LogoPicker` | Sélection, glisser-déposer, aperçu local avec nettoyage des URLs blob, URL HTTPS et retrait |
 | `InviteTeamForm` | Lignes dynamiques, rôles, résultats partiels et reprise |
 | `OrganizationRules` / `InvitationRules` | Contraintes et permissions expliquées dans les cartes latérales |
-| `WorkspaceHome` | Entrée minimale du dashboard avec organisation active et raccourcis |
+| `WorkspaceHome` | Contrôles existants des organisations, sélection de l’espace actif puis rendu du shell via son slot de contenu |
 | `lib/onboarding/api.ts` | Adaptateurs Better Auth et API média ; messages d’erreur contrôlés |
 | `lib/onboarding/policy.ts` | Validation client, rôles invitables et limites de fichiers partagées |
 | `lib/onboarding/progress.ts` | Reprise facultative limitée à l’onglet |

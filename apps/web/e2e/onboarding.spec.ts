@@ -39,7 +39,7 @@ test('retries upload without duplicating the organization, then retries only fai
   await expect(page.getByRole('button', { name: 'Back', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Retry / continue' }).click();
   await expect(page).toHaveURL('/dashboard');
-  await expect(page.getByRole('heading', { name: 'Acme Security' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Secure AI Agents. Confidently.' })).toBeVisible();
   const invitations = requests.filter((value) =>
     value.path.endsWith('/organization/invite-member'),
   );
@@ -129,8 +129,8 @@ test('uses an existing workspace and lets its owner create another', async ({ pa
   });
   await page.goto('/onboarding');
   await expect(page).toHaveURL('/dashboard');
-  await expect(page.getByRole('heading', { name: 'Existing' })).toBeVisible();
-  await page.getByRole('link', { name: 'Create another workspace' }).click();
+  await expect(page.getByRole('heading', { name: 'Secure AI Agents. Confidently.' })).toBeVisible();
+  await page.goto('/onboarding?new=1');
   await expect(page.getByLabel('Organization name')).toHaveValue('');
 });
 
